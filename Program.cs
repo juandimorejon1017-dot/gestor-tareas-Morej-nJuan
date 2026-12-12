@@ -40,10 +40,18 @@ static void MostrarMenu()
 // Opción 2: listar tareas ordenadas por prioridad
 static void ListarTareas(List<Tarea> tareas)
 {
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas registradas.");
+        return;
+    }
     var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    Console.WriteLine("N.º  Prioridad  Estado       Tarea");
     for (int i = 0; i < ordenadas.Count; i++)
     {
-        Console.WriteLine($"{i + 1}. {ordenadas[i].Nombre} (prioridad {ordenadas[i].Prioridad})");
+        var t = ordenadas[i];
+        string estado = t.Hecha ? "[hecha]" : "[pendiente]";
+        Console.WriteLine($"{i + 1,-4} {t.Prioridad,-10} {estado,-12} {t.Nombre}");
     }
 }
 
