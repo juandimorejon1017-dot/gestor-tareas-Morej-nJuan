@@ -41,7 +41,12 @@ static void MostrarMenu()
 static void AgregarTarea(List<Tarea> tareas)
 {
     Console.Write("Nombre de la tarea: ");
-    string nombre = Console.ReadLine() ?? "";
+    string nombre = (Console.ReadLine() ?? "").Trim();
+    if (nombre == "")
+    {
+        Console.WriteLine("El nombre no puede estar vacío.");
+        return;
+    }
     Console.Write("Prioridad (1 = alta, 2 = media, 3 = baja): ");
     int prioridad = int.Parse(Console.ReadLine() ?? "3");
     tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
