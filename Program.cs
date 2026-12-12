@@ -12,6 +12,9 @@ while (!salir)
 
     switch (opcion.Trim())
     {
+        case "1":
+            AgregarTarea(tareas);
+            break;
         case "5":
             salir = true;
             Console.WriteLine("Programa finalizado. Hasta luego.");
@@ -32,6 +35,17 @@ static void MostrarMenu()
     Console.WriteLine("4. Eliminar tarea");
     Console.WriteLine("5. Salir");
     Console.Write("Elija una opción: ");
+}
+
+// Opción 1: agregar tarea
+static void AgregarTarea(List<Tarea> tareas)
+{
+    Console.Write("Nombre de la tarea: ");
+    string nombre = Console.ReadLine() ?? "";
+    Console.Write("Prioridad (1 = alta, 2 = media, 3 = baja): ");
+    int prioridad = int.Parse(Console.ReadLine() ?? "3");
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+    Console.WriteLine($"Tarea \"{nombre}\" agregada.");
 }
 
 class Tarea
