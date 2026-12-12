@@ -12,6 +12,9 @@ while (!salir)
 
     switch (opcion.Trim())
     {
+        case "3":
+            MarcarComoHecha(tareas);
+            break;
         case "5":
             salir = true;
             Console.WriteLine("Programa finalizado. Hasta luego.");
@@ -32,6 +35,16 @@ static void MostrarMenu()
     Console.WriteLine("4. Eliminar tarea");
     Console.WriteLine("5. Salir");
     Console.Write("Elija una opción: ");
+}
+
+// Opción 3: marcar como hecha
+static void MarcarComoHecha(List<Tarea> tareas)
+{
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    Console.Write("Número de la tarea a marcar como hecha: ");
+    int numero = int.Parse(Console.ReadLine() ?? "0");
+    ordenadas[numero - 1].Hecha = true;
+    Console.WriteLine($"Tarea \"{ordenadas[numero - 1].Nombre}\" marcada como hecha.");
 }
 
 class Tarea
