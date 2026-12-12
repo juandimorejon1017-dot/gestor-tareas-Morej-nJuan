@@ -42,9 +42,14 @@ static void MarcarComoHecha(List<Tarea> tareas)
 {
     var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
     Console.Write("Número de la tarea a marcar como hecha: ");
-    int numero = int.Parse(Console.ReadLine() ?? "0");
-    ordenadas[numero - 1].Hecha = true;
-    Console.WriteLine($"Tarea \"{ordenadas[numero - 1].Nombre}\" marcada como hecha.");
+    if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > ordenadas.Count)
+    {
+        Console.WriteLine("Número no válido. Use la opción 2 para ver la lista.");
+        return;
+    }
+    var tarea = ordenadas[numero - 1];
+    tarea.Hecha = true;
+    Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
 }
 
 class Tarea
