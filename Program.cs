@@ -48,7 +48,11 @@ static void AgregarTarea(List<Tarea> tareas)
         return;
     }
     Console.Write("Prioridad (1 = alta, 2 = media, 3 = baja): ");
-    int prioridad = int.Parse(Console.ReadLine() ?? "3");
+    int prioridad;
+    while (!int.TryParse(Console.ReadLine(), out prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.Write("Prioridad no válida. Escriba 1, 2 o 3: ");
+    }
     tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     Console.WriteLine($"Tarea \"{nombre}\" agregada.");
 }
