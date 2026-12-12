@@ -37,12 +37,13 @@ static void MostrarMenu()
     Console.Write("Elija una opción: ");
 }
 
-// Opción 2: listar tareas
+// Opción 2: listar tareas ordenadas por prioridad
 static void ListarTareas(List<Tarea> tareas)
 {
-    for (int i = 0; i < tareas.Count; i++)
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    for (int i = 0; i < ordenadas.Count; i++)
     {
-        Console.WriteLine($"{i + 1}. {tareas[i].Nombre} (prioridad {tareas[i].Prioridad})");
+        Console.WriteLine($"{i + 1}. {ordenadas[i].Nombre} (prioridad {ordenadas[i].Prioridad})");
     }
 }
 
