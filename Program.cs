@@ -48,6 +48,11 @@ static void MarcarComoHecha(List<Tarea> tareas)
         return;
     }
     var tarea = ordenadas[numero - 1];
+    if (tarea.Hecha)
+    {
+        Console.WriteLine($"La tarea \"{tarea.Nombre}\" ya estaba marcada como hecha.");
+        return;
+    }
     tarea.Hecha = true;
     Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
 }
