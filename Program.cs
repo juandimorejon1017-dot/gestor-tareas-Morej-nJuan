@@ -12,6 +12,9 @@ while (!salir)
 
     switch (opcion.Trim())
     {
+        case "2":
+            ListarTareas(tareas);
+            break;
         case "5":
             salir = true;
             Console.WriteLine("Programa finalizado. Hasta luego.");
@@ -32,6 +35,15 @@ static void MostrarMenu()
     Console.WriteLine("4. Eliminar tarea");
     Console.WriteLine("5. Salir");
     Console.Write("Elija una opción: ");
+}
+
+// Opción 2: listar tareas
+static void ListarTareas(List<Tarea> tareas)
+{
+    for (int i = 0; i < tareas.Count; i++)
+    {
+        Console.WriteLine($"{i + 1}. {tareas[i].Nombre} (prioridad {tareas[i].Prioridad})");
+    }
 }
 
 class Tarea
