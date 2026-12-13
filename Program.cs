@@ -15,6 +15,9 @@ while (!salir)
         case "1":
             AgregarTarea(tareas);
             break;
+        case "2":
+            ListarTareas(tareas);
+            break;
         case "5":
             salir = true;
             Console.WriteLine("Programa finalizado. Hasta luego.");
@@ -55,6 +58,24 @@ static void AgregarTarea(List<Tarea> tareas)
     }
     tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     Console.WriteLine($"Tarea \"{nombre}\" agregada.");
+}
+
+// Opción 2: listar tareas ordenadas por prioridad
+static void ListarTareas(List<Tarea> tareas)
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas registradas.");
+        return;
+    }
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    Console.WriteLine("N.º  Prioridad  Estado       Tarea");
+    for (int i = 0; i < ordenadas.Count; i++)
+    {
+        var t = ordenadas[i];
+        string estado = t.Hecha ? "[hecha]" : "[pendiente]";
+        Console.WriteLine($"{i + 1,-4} {t.Prioridad,-10} {estado,-12} {t.Nombre}");
+    }
 }
 
 class Tarea
