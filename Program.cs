@@ -42,9 +42,14 @@ static void EliminarTarea(List<Tarea> tareas)
 {
     var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
     Console.Write("Número de la tarea a eliminar: ");
-    int numero = int.Parse(Console.ReadLine() ?? "0");
-    tareas.Remove(ordenadas[numero - 1]);
-    Console.WriteLine("Tarea eliminada.");
+    if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > ordenadas.Count)
+    {
+        Console.WriteLine("Número no válido. Use la opción 2 para ver la lista.");
+        return;
+    }
+    var tarea = ordenadas[numero - 1];
+    tareas.Remove(tarea);
+    Console.WriteLine($"Tarea \"{tarea.Nombre}\" eliminada.");
 }
 
 class Tarea
