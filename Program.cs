@@ -21,6 +21,9 @@ while (!salir)
         case "3":
             MarcarComoHecha(tareas);
             break;
+        case "4":
+            EliminarTarea(tareas);
+            break;
         case "5":
             salir = true;
             Console.WriteLine("Programa finalizado. Hasta luego.");
@@ -99,6 +102,27 @@ static void MarcarComoHecha(List<Tarea> tareas)
     }
     tarea.Hecha = true;
     Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
+}
+
+// Opción 4: eliminar tarea
+static void EliminarTarea(List<Tarea> tareas)
+{
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    Console.Write("Número de la tarea a eliminar: ");
+    if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > ordenadas.Count)
+    {
+        Console.WriteLine("Número no válido. Use la opción 2 para ver la lista.");
+        return;
+    }
+    var tarea = ordenadas[numero - 1];
+    Console.Write($"¿Eliminar \"{tarea.Nombre}\"? (s/n): ");
+    if ((Console.ReadLine() ?? "").Trim().ToLower() != "s")
+    {
+        Console.WriteLine("Eliminación cancelada.");
+        return;
+    }
+    tareas.Remove(tarea);
+    Console.WriteLine($"Tarea \"{tarea.Nombre}\" eliminada.");
 }
 
 class Tarea
