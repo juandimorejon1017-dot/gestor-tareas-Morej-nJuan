@@ -38,6 +38,7 @@ static void MostrarMenu()
 }
 
 // Opción 4: eliminar tarea
+// Opción 4: eliminar tarea
 static void EliminarTarea(List<Tarea> tareas)
 {
     var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
@@ -48,6 +49,12 @@ static void EliminarTarea(List<Tarea> tareas)
         return;
     }
     var tarea = ordenadas[numero - 1];
+    Console.Write($"¿Eliminar \"{tarea.Nombre}\"? (s/n): ");
+    if ((Console.ReadLine() ?? "").Trim().ToLower() != "s")
+    {
+        Console.WriteLine("Eliminación cancelada.");
+        return;
+    }
     tareas.Remove(tarea);
     Console.WriteLine($"Tarea \"{tarea.Nombre}\" eliminada.");
 }
