@@ -18,6 +18,9 @@ while (!salir)
         case "2":
             ListarTareas(tareas);
             break;
+        case "3":
+            MarcarComoHecha(tareas);
+            break;
         case "5":
             salir = true;
             Console.WriteLine("Programa finalizado. Hasta luego.");
@@ -76,6 +79,26 @@ static void ListarTareas(List<Tarea> tareas)
         string estado = t.Hecha ? "[hecha]" : "[pendiente]";
         Console.WriteLine($"{i + 1,-4} {t.Prioridad,-10} {estado,-12} {t.Nombre}");
     }
+}
+
+// Opción 3: marcar como hecha
+static void MarcarComoHecha(List<Tarea> tareas)
+{
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    Console.Write("Número de la tarea a marcar como hecha: ");
+    if (!int.TryParse(Console.ReadLine(), out int numero) || numero < 1 || numero > ordenadas.Count)
+    {
+        Console.WriteLine("Número no válido. Use la opción 2 para ver la lista.");
+        return;
+    }
+    var tarea = ordenadas[numero - 1];
+    if (tarea.Hecha)
+    {
+        Console.WriteLine($"La tarea \"{tarea.Nombre}\" ya estaba marcada como hecha.");
+        return;
+    }
+    tarea.Hecha = true;
+    Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
 }
 
 class Tarea
