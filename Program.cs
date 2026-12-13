@@ -12,6 +12,12 @@ while (!salir)
 
     switch (opcion.Trim())
     {
+        case "1":
+            AgregarTarea(tareas);
+            break;
+        case "2":
+            ListarTareas(tareas);
+            break;
         case "3":
             MarcarComoHecha(tareas);
             break;
@@ -35,6 +41,44 @@ static void MostrarMenu()
     Console.WriteLine("4. Eliminar tarea");
     Console.WriteLine("5. Salir");
     Console.Write("Elija una opción: ");
+}
+
+// Opción 1: agregar tarea
+static void AgregarTarea(List<Tarea> tareas)
+{
+    Console.Write("Nombre de la tarea: ");
+    string nombre = (Console.ReadLine() ?? "").Trim();
+    if (nombre == "")
+    {
+        Console.WriteLine("El nombre no puede estar vacío.");
+        return;
+    }
+    Console.Write("Prioridad (1 = alta, 2 = media, 3 = baja): ");
+    int prioridad;
+    while (!int.TryParse(Console.ReadLine(), out prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.Write("Prioridad no válida. Escriba 1, 2 o 3: ");
+    }
+    tareas.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+    Console.WriteLine($"Tarea \"{nombre}\" agregada.");
+}
+
+// Opción 2: listar tareas ordenadas por prioridad
+static void ListarTareas(List<Tarea> tareas)
+{
+    if (tareas.Count == 0)
+    {
+        Console.WriteLine("No hay tareas registradas.");
+        return;
+    }
+    var ordenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+    Console.WriteLine("N.º  Prioridad  Estado       Tarea");
+    for (int i = 0; i < ordenadas.Count; i++)
+    {
+        var t = ordenadas[i];
+        string estado = t.Hecha ? "[hecha]" : "[pendiente]";
+        Console.WriteLine($"{i + 1,-4} {t.Prioridad,-10} {estado,-12} {t.Nombre}");
+    }
 }
 
 // Opción 3: marcar como hecha
